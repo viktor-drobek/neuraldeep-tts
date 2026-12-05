@@ -30,7 +30,6 @@ jobs:
       NEURALDEEP_BOOKS_API_KEY: ""
       NEURALDEEP_DRIFT_API_TOKEN: ""
       CODDY_HOME: /nonexistent-coddy-home
-      TMPDIR: ${{ runner.temp }}
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
