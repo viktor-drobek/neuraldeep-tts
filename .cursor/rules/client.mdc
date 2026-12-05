@@ -2,7 +2,7 @@
 description: client
 alwaysApply: false
 globs:
-  - "scripts/**/*.py"
+  - "scripts/client.sh"
   - "tests/**/*.py"
 ---
 

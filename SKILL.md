@@ -9,6 +9,10 @@ metadata:
 
 # Text-to-speech as validated WAV
 
+## Shell runtime
+
+Use `scripts/client.sh`; it requires only POSIX `sh`, `curl` and `jq`, and never reads `.env`. Books read-only GET operations are implemented. Billed inference and Drift remote execution remain fail-closed until their shell billing/preflight contract is verified. Runtime state and artifacts must be kept outside the checkout.
+
 ## Scope
 
 Supply nonempty `input` up to 5 000 characters. Voices are `vivian`, `serena`, `ono_anna`, `sohee`, `dylan`, `ryan`, `aiden` and `uncle_fu`. The defaults are `serena` and `Russian`. OpenAI voice names such as `alloy` are not accepted.
@@ -37,18 +41,18 @@ Read-only preflight does not create state or an artifact.
 
 ```bash
 RUNTIME=/path/to/private/runtime
-python3 -B scripts/client.py check speak --payload "$RUNTIME/payload.json"
+scripts/client.sh check speak --payload "$RUNTIME/payload.json"
 ```
 
 If the result is `wallet_approval_required`, show its estimate and wallet balance to the user. Stop and wait for explicit approval. Only then set APPROVED_RUB to the amount the user approved and submit once with new paths.
 
 ```bash
-python3 -B scripts/client.py run speak --payload "$RUNTIME/payload.json" --state "$RUNTIME/job-state.json" --output "$RUNTIME/result.wav" --wallet-limit "$APPROVED_RUB"
+scripts/client.sh run speak --payload "$RUNTIME/payload.json" --state "$RUNTIME/job-state.json" --output "$RUNTIME/result.wav" --wallet-limit "$APPROVED_RUB"
 ```
 
 ## Safety and runtime files
 
-Use only `scripts/client.py`. A `blocked` result is final. Never bypass it with direct HTTP, an SDK, edited state or undocumented quota probes. A wallet limit cannot enable an operation whose billing model is unverified.
+Use only `scripts/client.sh`. A `blocked` result is final. Never bypass it with direct HTTP, an SDK, edited state or undocumented quota probes. A wallet limit cannot enable an operation whose billing model is unverified.
 
 The helper resolves `NEURALDEEP_TTS_API_KEY` first, then the shared `NEURALDEEP_API_KEY`. Each variable is read from the environment and then from `${CODDY_HOME:-~/.coddy}/.env`. Drift is the sole exception and has no shared fallback. Comma-separated keys are checked in order. Only the variable name and index, never a key value, enter state.
 

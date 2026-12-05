@@ -1,6 +1,6 @@
 ---
 paths:
-  - "scripts/**/*.py"
+  - "scripts/client.sh"
   - "tests/**/*.py"
 ---
 

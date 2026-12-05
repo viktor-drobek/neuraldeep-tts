@@ -33,12 +33,7 @@ jobs:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python-version }}
-      - name: Offline suite
-        env:
-          TMPDIR: ${{ runner.temp }}
-        run: python3 -B -m unittest discover -s tests -v
-      - name: CLI help without network
-        run: python3 -B scripts/client.py --help
+      - name: Shell runtime tests
+        run: bash tests/test_client.sh
+      - name: Shell syntax and CLI help
+        run: bash -n scripts/client.sh && scripts/client.sh --help
