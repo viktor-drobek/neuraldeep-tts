@@ -21,8 +21,9 @@ state_json() { jq -cn --arg service "$SERVICE" --arg operation "$OPERATION" --ar
 write_state() { umask 077; (set -C; printf '%s\n' "$1" > "$STATE") 2>/dev/null || fail 'State already exists or is not a regular private file; reconcile instead of resubmitting'; }
 api_key() { key_value=; eval "key_value=\${$OWN_KEY-}"; if [ -n "$key_value" ]; then printf '%s' "$key_value"; elif [ "$SERVICE" != drift ] && [ -n "${NEURALDEEP_API_KEY-}" ]; then printf '%s' "$NEURALDEEP_API_KEY"; else return 1; fi; }
 main() {
+  case "${1:-}" in -h|--help) usage; exit 0;; esac
   [ "$#" -ge 2 ] || { usage; exit 2; }; COMMAND=$1; OPERATION=$2; shift 2
-  case "$COMMAND" in check|run|resume) ;; -h|--help) usage; exit 0;; *) usage; exit 2;; esac
+  case "$COMMAND" in check|run|resume) ;; *) usage; exit 2;; esac
   PAYLOAD=''; STATE='job-state.json'; OUTPUT='result.bin'; WALLET=''; TIMEOUT=120
   while [ "$#" -gt 0 ]; do case "$1" in
     --payload) [ "$#" -gt 1 ] || fail 'Missing --payload value'; PAYLOAD=$2; shift 2;;
