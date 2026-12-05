@@ -20,7 +20,7 @@ The JSON envelope contains task_id, service, operation, provider_job_id, status,
 
 ## Safety and runtime files
 
-Use only `scripts/client.py`. A `blocked` result is final. Never bypass it with direct HTTP, an SDK, edited state or undocumented quota probes. A wallet limit cannot enable an operation whose billing model is unverified.
+Use only `scripts/client.sh`. A `blocked` result is final. Never bypass it with direct HTTP, an SDK, edited state or undocumented quota probes. A wallet limit cannot enable an operation whose billing model is unverified.
 
 The helper resolves `NEURALDEEP_TTS_API_KEY` first, then the shared `NEURALDEEP_API_KEY`. Each variable is read from the environment and then from `${CODDY_HOME:-~/.coddy}/.env`. Drift is the sole exception and has no shared fallback. Comma-separated keys are checked in order. Only the variable name and index, never a key value, enter state.
 

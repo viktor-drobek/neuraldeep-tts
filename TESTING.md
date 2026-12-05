@@ -16,8 +16,19 @@ Run these with every NEURALDEEP credential removed and CODDY_HOME set to a nonex
 python3 -B -m unittest discover -s tests
 LC_ALL=C PYTHONUTF8=0 python3 -B -m unittest discover -s tests
 python3 -X warn_default_encoding -B -m unittest discover -s tests
-python3 -B scripts/client.py --help
+scripts/client.sh --help
 git diff --check
 ```
 
-No live authenticated quota check, billed operation or provider-success claim is part of this evidence. Python 3.10 syntax is checked locally and CI runs on Python 3.10 and the latest 3.x. No Codex /hooks approval was performed from this Coddy session.
+No live authenticated quota check, billed operation or provider-success claim is part of this evidence. The shell runtime is checked with `sh -n`; CI runs the shell test without credentials or network calls. No Codex /hooks approval was performed from this Coddy session.
+
+
+## Shell verification
+
+```bash
+sh -n scripts/client.sh
+bash tests/test_client.sh
+git diff --check
+```
+
+The shell test uses no credentials and performs no live or billed call.

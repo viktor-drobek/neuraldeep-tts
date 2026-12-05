@@ -33,6 +33,12 @@ jobs:
       TMPDIR: ${{ runner.temp }}
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
+      - name: Shell runtime
+        run: |
+          command -v curl
+          command -v jq
+          sh -n scripts/client.sh
+          bash tests/test_client.sh
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
