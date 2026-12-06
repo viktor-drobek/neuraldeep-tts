@@ -2,7 +2,7 @@
 name: neuraldeep-tts
 description: "Use for NeuralDeep speech synthesis, eight voices and Russian stress marks. Wallet synthesis needs explicit character-cost approval. Subscription synthesis is blocked until a pre-submission quota check is verified."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   author: Viktor Drobek
   license: MIT
 ---
