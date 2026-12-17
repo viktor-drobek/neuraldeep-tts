@@ -4,7 +4,7 @@ Use for NeuralDeep speech synthesis, eight voices and Russian stress marks. Wall
 
 Read [SKILL.md](SKILL.md) for request examples and [STARTER_RELAY.md](STARTER_RELAY.md) for spending and recovery rules. [TESTING.md](TESTING.md) records offline evidence.
 
-POSIX shell with `curl` and `jq` is required; Python is not used by the runtime. No package installation or provider configuration change is required. This is a source repository for the Coddy skills collection. The implementation is proposed as version 1.0.0, not a published release.
+POSIX shell with `curl` and `jq` is required; Python is not used by the runtime. No package installation or provider configuration change is required. This is a source repository for the Coddy skills collection. Its release version is the `metadata.version` field of [SKILL.md](SKILL.md), and a matching `vX.Y.Z` tag marks each release.
 
 ## Safety and runtime files
 
